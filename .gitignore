@@ -1,0 +1,15 @@
+# Allow only this reviewed partial snapshot.
+/*
+!/index.php
+!/login.php
+!/register.php
+!/README.md
+!/.gitignore
+!/assets/
+/assets/*
+!/assets/css/
+/assets/css/*
+!/assets/css/style.css
+!/assets/css/home-navigation.css
+!/assets/css/stock.css
+!/assets/css/pages.css
