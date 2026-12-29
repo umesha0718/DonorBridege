@@ -70,6 +70,7 @@ $profile = $profileQuery->fetch();
             <p><a href="requests.php"><strong>Hospital requests</strong><span>Review requests and manage their status.</span></a></p>
             <p><a href="create-request.php"><strong>Create a request</strong><span>Record a new blood requirement.</span></a></p>
             <p><a href="donor-search.php"><strong>Find donors</strong><span>Search potential donors by group and district.</span></a></p>
+            <p><a href="record-donation.php"><strong>Record donation</strong><span>Confirm completed donations and view hospital records.</span></a></p>
             <p><a href="stock.php"><strong>Blood stock and history</strong><span>Update available units and review past changes.</span></a></p>
         </nav>
     <?php elseif ($user['role'] === 'admin'): ?><h2>Administration</h2><p><a href="admin-staff.php">Review hospital staff accounts</a></p><?php else: ?><h2>My donor profile</h2>
@@ -77,7 +78,7 @@ $profile = $profileQuery->fetch();
 
 <?php if ($user['role'] === 'donor' && $profile): ?>
 <p>
-    <a href="my-alerts.php">My donation alerts</a> | <a href="sms-preferences.php">SMS preferences</a>
+    <a href="donation-history.php">Donation History</a> | <a href="edit-profile.php">Edit Profile</a> | <a href="change-password.php">Change Password</a> | <a href="my-alerts.php">My donation alerts</a> | <a href="sms-preferences.php">SMS preferences</a>
 </p>
     <dl class="panel profile-grid">
         <dt>Blood group</dt>
