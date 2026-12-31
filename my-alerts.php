@@ -36,7 +36,9 @@ $alertQuery = $pdo->prepare(
          r.blood_group,
          r.units_required,
          r.needed_by,
-         h.name AS hospital_name
+         h.name AS hospital_name,
+         h.address AS hospital_address,
+         h.contact_phone AS hospital_phone
      FROM donor_alerts a
      JOIN blood_requests r ON r.id = a.request_id
      JOIN hospitals h ON h.id = r.hospital_id
@@ -86,6 +88,22 @@ function escapeHtml($value)
             <article class="alert-card">
                 <h2>Request #<?= (int) $alert['request_id'] ?></h2>
                 <p>Hospital: <?= escapeHtml($alert['hospital_name']) ?></p>
+                <?php if (trim((string) $alert['hospital_address']) !== ''): ?>
+                    <p>Address: <?= escapeHtml($alert['hospital_address']) ?></p>
+                <?php endif; ?>
+                <?php
+                $hospitalPhone = trim((string) $alert['hospital_phone']);
+                $callNumber = preg_replace('/[\s().-]+/', '', $hospitalPhone);
+                $hasPhone = preg_match('/^\+?[0-9]{7,15}$/D', $callNumber) === 1
+                    && preg_match('/[1-9]/', $callNumber) === 1;
+                ?>
+                <?php if ($hasPhone): ?>
+                    <p>Hospital contact: <?= escapeHtml($hospitalPhone) ?></p>
+                    <p><a href="tel:<?= escapeHtml($callNumber) ?>">Call hospital</a></p>
+                    <p>Contact the hospital before visiting and mention request #<?= (int) $alert['request_id'] ?>.</p>
+                <?php else: ?>
+                    <p>Contact number not configured.</p>
+                <?php endif; ?>
                 <p>Blood group: <?= escapeHtml($alert['blood_group']) ?></p>
                 <p>Component: Whole blood</p>
                 <p>Units requested: <?= (int) $alert['units_required'] ?></p>
@@ -108,6 +126,7 @@ function escapeHtml($value)
         <?php endforeach; ?>
     <?php endif; ?>
 
+    <p>Marking an alert as read only confirms you have seen it; it does not confirm attendance.</p>
     <p>These are donation invitations. Hospital screening is required.</p>
     <a href="dashboard.php">Back to dashboard</a>
 </div></main></body>
